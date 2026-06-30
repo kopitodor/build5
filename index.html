@@ -138,7 +138,7 @@
 <div class="container">
     <header>
         <h1>🏆 בנה את חמישיית החלומות שלך</h1>
-        <div class="subtitle">החוקים החדשים: יש לך תקציב מוגבל של <strong>$14</strong> בדיוק כדי לבחור <strong>5 שחקנים</strong>.<br>הקבוצות חולקו מתמטית לפי פערי הרמות הטבעיים בדירוג!</div>
+        <div class="subtitle">יש לך תקציב מוגבל של <strong>$14</strong> בדיוק כדי לבחור <strong>5 שחקנים</strong>.<br> 10 מדד למשחקהקבוצות חולקו מתמטית לפי המדד באפליקציית הליגה עם רף תחתון של !</div>
     </header>
 
     <div class="dashboard">
@@ -225,11 +225,24 @@
 
     function togglePlayer(card, name, cost) {
         const index = selectedPlayers.findIndex(p => p.name === name);
+        const totalSpent = selectedPlayers.reduce((sum, p) => sum + p.cost, 0);
         
         if (index > -1) {
+            // אם השחקן כבר נבחר - נסיר אותו (זה תמיד מותר)
             selectedPlayers.splice(index, 1);
             card.classList.remove('selected');
         } else {
+            // הגבלה 1: בדיקה שהתקציב לא יורד מ-0
+            if (totalSpent + cost > 14) {
+                alert("אין לך מספיק תקציב לשחקן הזה!");
+                return;
+            }
+            // הגבלה משלימה: שלא יבחרו יותר מ-5 שחקנים
+            if (selectedPlayers.length >= 5) {
+                alert("אי אפשר לבחור יותר מ-5 שחקנים לחמישייה!");
+                return;
+            }
+            
             selectedPlayers.push({ name, cost });
             card.classList.add('selected');
         }
@@ -250,19 +263,12 @@
         budgetDisplay.innerText = `$${remaining}`;
         countDisplay.innerText = `${count} / 5`;
 
-        if (remaining < 0) {
-            budgetDisplay.className = 'stat-value danger';
-        } else if (remaining === 0 && count === 5) {
+        // צביעת הנתונים בלוח הבקרה
+        if (remaining === 0 && count === 5) {
             budgetDisplay.className = 'stat-value success';
-        } else {
-            budgetDisplay.className = 'stat-value';
-        }
-
-        if (count > 5) {
-            countDisplay.className = 'stat-value danger';
-        } else if (count === 5) {
             countDisplay.className = 'stat-value success';
         } else {
+            budgetDisplay.className = 'stat-value';
             countDisplay.className = 'stat-value';
         }
 
@@ -273,6 +279,7 @@
             chosenContainer.innerHTML = '';
             selectedPlayers.forEach(p => {
                 const tag = document.createElement('span');
+                const tag = document.createElement('span');
                 tag.className = 'chosen-tag';
                 tag.innerText = `${p.name} ($${p.cost})`;
                 chosenContainer.appendChild(tag);
@@ -281,9 +288,14 @@
         }
     }
 
-	function shareTeam() {
+    function shareTeam() {
+        // הגבלה 2: בדיקה שיש בדיוק 5 שחקנים לפני השיתוף
+        if (selectedPlayers.length !== 5) {
+            alert(`חובה לבחור בדיוק 5 שחקנים כדי לשתף! (כרגע בחרת ${selectedPlayers.length})`);
+            return;
+        }
+
         const totalSpent = selectedPlayers.reduce((sum, p) => sum + p.cost, 0);
-        // מקבל את הקישור הנוכחי של הדפדפן באופן דינמי
         const currentUrl = window.location.href; 
         
         let shareText = `🏀 זאת חמישיית החלומות שלי ב-$14!\n\n`;
