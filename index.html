@@ -138,7 +138,7 @@
 <div class="container">
     <header>
         <h1>🏆 בנה את חמישיית החלומות שלך</h1>
-        <div class="subtitle">יש לך תקציב מוגבל של <strong>$14</strong> בדיוק כדי לבחור <strong>5 שחקנים</strong>.<br> 10 מדד למשחקהקבוצות חולקו מתמטית לפי המדד באפליקציית הליגה עם רף תחתון של !</div>
+        <div class="subtitle">יש לך תקציב מוגבל של<strong>$14</strong> בדיוק כדי לבחור <strong>5 שחקנים</strong>.<br>הקבוצות חולקו לפי המדד באפליקציית הליגה עם רף תחתון של <strong>10 מדד</strong></div>
     </header>
 
     <div class="dashboard">
@@ -228,16 +228,16 @@
         const totalSpent = selectedPlayers.reduce((sum, p) => sum + p.cost, 0);
         
         if (index > -1) {
-            // אם השחקן כבר נבחר - נסיר אותו (זה תמיד מותר)
+            // אם השחקן כבר נבחר - נסיר אותו
             selectedPlayers.splice(index, 1);
             card.classList.remove('selected');
         } else {
-            // הגבלה 1: בדיקה שהתקציב לא יורד מ-0
+            // בדיקה שהתקציב לא יורד מ-0
             if (totalSpent + cost > 14) {
                 alert("אין לך מספיק תקציב לשחקן הזה!");
                 return;
             }
-            // הגבלה משלימה: שלא יבחרו יותר מ-5 שחקנים
+            // בדיקה שלא נבחרים יותר מ-5 שחקנים
             if (selectedPlayers.length >= 5) {
                 alert("אי אפשר לבחור יותר מ-5 שחקנים לחמישייה!");
                 return;
@@ -263,7 +263,7 @@
         budgetDisplay.innerText = `$${remaining}`;
         countDisplay.innerText = `${count} / 5`;
 
-        // צביעת הנתונים בלוח הבקרה
+        // עיצוב צבעי הצלחה כשהחמישייה מושלמת בתקציב
         if (remaining === 0 && count === 5) {
             budgetDisplay.className = 'stat-value success';
             countDisplay.className = 'stat-value success';
@@ -279,7 +279,6 @@
             chosenContainer.innerHTML = '';
             selectedPlayers.forEach(p => {
                 const tag = document.createElement('span');
-                const tag = document.createElement('span');
                 tag.className = 'chosen-tag';
                 tag.innerText = `${p.name} ($${p.cost})`;
                 chosenContainer.appendChild(tag);
@@ -289,7 +288,7 @@
     }
 
     function shareTeam() {
-        // הגבלה 2: בדיקה שיש בדיוק 5 שחקנים לפני השיתוף
+        // וידוא שיש בדיוק 5 שחקנים לפני שיתוף
         if (selectedPlayers.length !== 5) {
             alert(`חובה לבחור בדיוק 5 שחקנים כדי לשתף! (כרגע בחרת ${selectedPlayers.length})`);
             return;
