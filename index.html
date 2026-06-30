@@ -1,64 +1,316 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Basketball Shot Chart Viewer</title>
+    <title>בנה את נבחרת החלומות שלך - 5 ב-14$</title>
     <style>
         body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
             margin: 0;
-            padding: 0;
+            padding: 20px;
+            color: #222;
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+        }
+        header h1 { margin: 0 0 10px 0; font-size: 30px; letter-spacing: 0.5px; }
+        header .subtitle { font-size: 16px; opacity: 0.9; line-height: 1.5; }
+        
+        .dashboard {
+            position: sticky;
+            top: 15px;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 30px;
+            z-index: 1000;
+            border: 2px solid #203a43;
+        }
+        .stat-box { text-align: center; }
+        .stat-label { font-size: 14px; color: #666; font-weight: bold; margin-bottom: 5px; }
+        .stat-value { font-size: 26px; font-weight: 800; color: #203a43; }
+        .stat-value.danger { color: #e74c3c; }
+        .stat-value.success { color: #2ecc71; }
+
+        .tier-section {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f5;
+        }
+        .tier-header {
+            font-size: 18px;
+            font-weight: bold;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+            border-bottom: 3px solid;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .tier-1 { border-color: #d4af37; color: #aa8000; }
+        .tier-2 { border-color: #ff4757; color: #ff4757; }
+        .tier-3 { border-color: #2e86de; color: #2e86de; }
+        .tier-4 { border-color: #20bf6b; color: #20bf6b; }
+        .tier-5 { border-color: #8854d0; color: #8854d0; }
+        .tier-6 { border-color: #718093; color: #718093; }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+        }
+        .player-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            user-select: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .player-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+            background: #f1f2f6;
+        }
+        .player-card.selected {
+            background-color: #203a43;
+            color: white;
+            border-color: #0f2027;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .selected-list {
+            background: #203a43;
+            color: white;
+            padding: 20px;
+            border-radius: 14px;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .selected-list h3 { margin-top: 0; font-size: 18px; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; }
+        .chosen-names { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .chosen-tag { background: rgba(255,255,255,0.15); padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: 500; border: 1px solid rgba(255,255,255,0.1); }
+        
+        .share-btn {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+            display: none; /* יוצג רק כשנבחרים שחקנים */
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            background-color: #1a1a1a; /* Dark background to make the grey/white pop */
-            font-family: sans-serif;
+            gap: 8px;
         }
-
-        .container {
-            width: 90%;
-            max-width: 800px;
-            background: #333;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            text-align: center;
-        }
-
-        h1 {
-            color: #eee;
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-        }
-
-        /* This ensures the SVG scales properly */
-        img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border: 1px solid #444;
-        }
-
-        .info {
-            margin-top: 15px;
-            color: #888;
-            font-size: 0.9rem;
-        }
+        .share-btn:hover { background: #27ae60; }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>Basketball Shot Chart Template</h1>
-        
-        <!-- This line links to your uploaded file -->
-        <img src="SvgTrace-1777584106910.svg" alt="Basketball Shot Chart Zones">
+<div class="container">
+    <header>
+        <h1>🏆 בנה את חמישיית החלומות שלך</h1>
+        <div class="subtitle">החוקים החדשים: יש לך תקציב מוגבל של <strong>$14</strong> בדיוק כדי לבחור <strong>5 שחקנים</strong>.<br>הקבוצות חולקו מתמטית לפי פערי הרמות הטבעיים בדירוג!</div>
+    </header>
 
-        <div class="info">
-            Neutral Zone Map (Scalable Vector Graphic)
+    <div class="dashboard">
+        <div class="stat-box">
+            <div class="stat-label">תקציב שנותר</div>
+            <div id="budget-display" class="stat-value">$14</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-label">שחקנים שנבחרו</div>
+            <div id="count-display" class="stat-value">0 / 5</div>
         </div>
     </div>
+
+    <div class="tier-section">
+        <div class="tier-header tier-1"><span>שחקנים ב-$6</span> <span>מחיר: $6</span></div>
+        <div class="players-grid" id="tier1-grid"></div>
+    </div>
+
+    <div class="tier-section">
+        <div class="tier-header tier-2"><span>שחקנים ב-$5</span> <span>מחיר: $5</span></div>
+        <div class="players-grid" id="tier2-grid"></div>
+    </div>
+
+    <div class="tier-section">
+        <div class="tier-header tier-3"><span>שחקנים ב-$4</span> <span>מחיר: $4</span></div>
+        <div class="players-grid" id="tier3-grid"></div>
+    </div>
+
+    <div class="tier-section">
+        <div class="tier-header tier-4"><span>שחקנים ב-$3</span> <span>מחיר: $3</span></div>
+        <div class="players-grid" id="tier4-grid"></div>
+    </div>
+
+    <div class="tier-section">
+        <div class="tier-header tier-5"><span>שחקנים ב-$2</span> <span>מחיר: $2</span></div>
+        <div class="players-grid" id="tier5-grid"></div>
+    </div>
+
+    <div class="tier-section">
+        <div class="tier-header tier-6"><span>שחקנים ב-$1</span> <span>מחיר: $1</span></div>
+        <div class="players-grid" id="tier6-grid"></div>
+    </div>
+
+    <div class="selected-list">
+        <h3>החמישייה הנבחרת שלך:</h3>
+        <div class="chosen-names" id="chosen-container">
+            <span style="opacity: 0.6; font-style: italic;">טרם נבחרו שחקנים לחמישייה...</span>
+        </div>
+        <button id="share-button" class="share-btn" onclick="shareTeam()">📤 שתפו את החמישייה שלי!</button>
+    </div>
+</div>
+
+<script>
+    const playersData = {
+        tier1: ["תמיר סויסה", "גיא קראוס", "דקל אתרוג", "מעוז נח", "תמיר הוך", "שגיא נדלר", "רועי אברשטרק", "מוטי שטרן", "אלרעי גולד", "ברק גורביץ׳"],
+        tier2: ["עומר ורטהיימר", "נוה בן יאיר", "תומר חומן", "מתן נחושתן", "עידו טייטלבום"],
+        tier3: ["אמיר סיגל", "אלעד שפיגל", "יואב חכמון", "צח קופיטו", "אורי הולנדר", "איתי שילה", "עידו שרעבי", "משה בן דוד"],
+        tier4: ["עמית שגב", "יותם רפפורט", "דובוש גראוכר", "יהונתן הררי", "מתניה פרויליך", "ברק דוידוביץ", "עידו חלמיש", "מאיר הרשקוביץ", "אסף איזנברג", "רועי אמינוב", "מתן וייס", "אייל שיף", "רועי רינהרץ", "אשר פיין", "גולן גלבר", "נתן גראוכר", "אבי בן דוד", "אופק זוהר"],
+        tier5: ["טל דויף", "משה קירשנר", "דני קאופמן", "נועם אשכנזי", "אריאל מרקוביץ", "דוד לחמיש", "רועי חכלילי", "אריאל יקותיאל"],
+        tier6: ["יאיר לפיד", "הראל דויטש", "עידו סלם", "עידן חזן", "שלו וייס", "מתן שינפלד", "קורן מאירוביץ׳", "דניס בובוריקין", "משה הורביץ", "אלעד צדוק", "ארז אברשטרק", "איתמר צים", "אורי בן שחר", "גפן ורון", "אלעד טובל", "דביר לוריא", "דור קופיטו", "יואב אשכנזי", "רתם אשכנזי", "איתמר ברק", "יונתן שובי", "אלעד אשר", "פלג שמח", "יהונתן פריש", "רועי וייס", "שי רחמני", "רועי ביינהורן", "אביב וייס", "ניתאי אלנקרי", "נעם פרנקל", "נדב כהן", "אוהד מיזלס", "דניאל פנט", "דוד גוטמן", "אוהד סובלמן", "בעז וולשטיין", "מתן רינהרץ", "יהודה פדר", "אריאל הולנדר", "עדי נסימי", "אלון פרידמן", "אורי פולק", "אביעד וייס", "נועם שטרנברג"]
+    };
+
+    let selectedPlayers = [];
+
+    function initGame() {
+        renderTier('tier1-grid', playersData.tier1, 6);
+        renderTier('tier2-grid', playersData.tier2, 5);
+        renderTier('tier3-grid', playersData.tier3, 4);
+        renderTier('tier4-grid', playersData.tier4, 3);
+        renderTier('tier5-grid', playersData.tier5, 2);
+        renderTier('tier6-grid', playersData.tier6, 1);
+    }
+
+    function renderTier(gridId, players, cost) {
+        const grid = document.getElementById(gridId);
+        players.forEach(name => {
+            const card = document.createElement('div');
+            card.className = 'player-card';
+            card.innerText = name;
+            card.onclick = () => togglePlayer(card, name, cost);
+            grid.appendChild(card);
+        });
+    }
+
+    function togglePlayer(card, name, cost) {
+        const index = selectedPlayers.findIndex(p => p.name === name);
+        
+        if (index > -1) {
+            selectedPlayers.splice(index, 1);
+            card.classList.remove('selected');
+        } else {
+            selectedPlayers.push({ name, cost });
+            card.classList.add('selected');
+        }
+        
+        updateDashboard();
+    }
+
+    function updateDashboard() {
+        const totalSpent = selectedPlayers.reduce((sum, p) => sum + p.cost, 0);
+        const remaining = 14 - totalSpent;
+        const count = selectedPlayers.length;
+
+        const budgetDisplay = document.getElementById('budget-display');
+        const countDisplay = document.getElementById('count-display');
+        const chosenContainer = document.getElementById('chosen-container');
+        const shareButton = document.getElementById('share-button');
+
+        budgetDisplay.innerText = `$${remaining}`;
+        countDisplay.innerText = `${count} / 5`;
+
+        if (remaining < 0) {
+            budgetDisplay.className = 'stat-value danger';
+        } else if (remaining === 0 && count === 5) {
+            budgetDisplay.className = 'stat-value success';
+        } else {
+            budgetDisplay.className = 'stat-value';
+        }
+
+        if (count > 5) {
+            countDisplay.className = 'stat-value danger';
+        } else if (count === 5) {
+            countDisplay.className = 'stat-value success';
+        } else {
+            countDisplay.className = 'stat-value';
+        }
+
+        if (selectedPlayers.length === 0) {
+            chosenContainer.innerHTML = '<span style="opacity: 0.6; font-style: italic;">טרם נבחרו שחקנים לחמישייה...</span>';
+            shareButton.style.display = 'none';
+        } else {
+            chosenContainer.innerHTML = '';
+            selectedPlayers.forEach(p => {
+                const tag = document.createElement('span');
+                tag.className = 'chosen-tag';
+                tag.innerText = `${p.name} ($${p.cost})`;
+                chosenContainer.appendChild(tag);
+            });
+            shareButton.style.display = 'flex';
+        }
+    }
+
+	function shareTeam() {
+        const totalSpent = selectedPlayers.reduce((sum, p) => sum + p.cost, 0);
+        // מקבל את הקישור הנוכחי של הדפדפן באופן דינמי
+        const currentUrl = window.location.href; 
+        
+        let shareText = `🏀 זאת חמישיית החלומות שלי ב-$14!\n\n`;
+        
+        selectedPlayers.forEach((p, index) => {
+            shareText += `${index + 1}. ${p.name} ($${p.cost})\n`;
+        });
+        
+        shareText += `\nסה"כ שחקנים: ${selectedPlayers.length}/5\nתקציב שנוצל: $${totalSpent}/$14\n\n`;
+        shareText += `בנו את חמישיית החלומות שלכם גם כאן 👇\n${currentUrl}`;
+
+        if (navigator.share) {
+            navigator.share({
+                title: 'חמישיית החלומות שלי',
+                text: shareText
+            }).catch(err => console.log(err));
+        } else {
+            navigator.clipboard.writeText(shareText).then(() => {
+                alert('החמישייה והקישור הועתקו ללוח! עכשיו אפשר להדביק ולשתף בכל מקום.');
+            }).catch(err => {
+                alert('שגיאה בהעתקת הטקסט.');
+            });
+        }
+    }
+
+    window.onload = initGame;
+</script>
 
 </body>
 </html>
